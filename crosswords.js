@@ -321,7 +321,7 @@ function showUpload() {
     <div class="xwcols">
       <section>
         <h3>1. Ask an AI to read the crossword</h3>
-        <p>Give an AI model that can read images (Claude, for example) a photo or screenshot of the crossword, together with this prompt:</p>
+        <p>Give an AI model that can read images a photo or screenshot of the crossword, together with this prompt:</p>
         <button class="sq" id="xwCopy">Copy the prompt</button>
         <details><summary>Show the prompt</summary><pre class="xwprompt">${esc(PROMPT)}</pre></details>
       </section>
