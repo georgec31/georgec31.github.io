@@ -4,7 +4,6 @@
    'from' is the original file name. */
 const GALLERY = [
   {"src": "001.jpg", "w": 480, "h": 383, "size": 1.12, "dy": -0.049, "gap": 1.05, "from": "dispatch.png"},
-  {"src": "002.jpg", "w": 480, "h": 96, "size": 0.97, "dy": 0.04, "gap": 1.21, "from": "elegy.png"},
   {"src": "003.jpg", "w": 480, "h": 480, "size": 0.83, "dy": -0.046, "gap": 0.64, "from": "Coronavirus._SARS-CoV-2.png"},
   {"src": "004.jpg", "w": 480, "h": 332, "size": 0.97, "dy": -0.028, "gap": 1.36, "from": "bernoulliprogram.png"},
   {"src": "005.jpg", "w": 480, "h": 480, "size": 0.89, "dy": -0.059, "gap": 1.26, "from": "reworkit.png"},
