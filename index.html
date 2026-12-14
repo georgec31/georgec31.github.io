@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringlander</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/katex/katex.min.js"></script>
+</head>
+<body>
+
+<!-- The room is drawn in a 1600 x 960 box. The wall and floor run past the
+     edges so other screen shapes still look right. The bookcase, the lamp
+     shade and the newspaper's crossword grid are drawn by room.js. -->
+<svg id="room" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid meet"
+     shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dither" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#000"/><rect x="2" y="2" width="2" height="2" fill="#000"/>
+    </pattern>
+  </defs>
+
+  <!-- wall, skirting, floor -->
+  <rect x="-1200" y="-800" width="4000" height="1560" fill="#f3f0e9"/>
+  <rect x="-1200" y="757" width="4000" height="18" fill="#e6e1d6"/>
+  <rect x="-1200" y="757" width="4000" height="2" fill="#d3ccbd"/>
+  <rect x="-1200" y="775" width="4000" height="1200" fill="#946944"/>
+
+  <!-- painting in a plain frame (right). Clicking it turns it round: the back says Naomi (her website, set in
+       books.js) and Mix (opens the right of the bookcase onto the gallery). Clicking the back's edge turns it back. -->
+  <g id="paintingFlip">
+    <g id="paintingFront" class="hot" role="button" tabindex="0" aria-label="Painting: turn it round">
+      <image id="painting" x="1338" y="288" width="164" height="164" preserveAspectRatio="xMidYMid slice" shape-rendering="auto"/>
+    </g>
+    <g id="paintingBack" class="hot" display="none" role="button" tabindex="0" aria-label="Turn the painting back">
+      <rect x="1338" y="288" width="164" height="164" fill="#c9b48e"/>
+    </g>
+    <g id="paintingFrame" pointer-events="none">
+    <path d="M1320 270h200v200h-200z M1338 288v164h164v-164z" fill="#7a5236" fill-rule="evenodd"/>
+    <rect x="1320" y="270" width="200" height="3" fill="#94694a"/>
+    <rect x="1320" y="270" width="3" height="200" fill="#94694a"/>
+    <rect x="1320" y="467" width="200" height="3" fill="#5a3b25"/>
+    <rect x="1517" y="270" width="3" height="200" fill="#5a3b25"/>
+    <rect x="1335" y="285" width="170" height="3" fill="#5a3b25"/>
+    <rect x="1335" y="285" width="3" height="170" fill="#5a3b25"/>
+    <rect x="1335" y="452" width="170" height="3" fill="#94694a"/>
+    <rect x="1502" y="285" width="3" height="170" fill="#94694a"/>
+    </g>
+    <g id="paintingWords" display="none">
+      <a id="paintingLink" href="#" target="_blank" rel="noopener" aria-label="Naomi (opens in a new tab)">
+        <rect x="1360" y="318" width="120" height="40" fill="#c9b48e"/>
+        <text x="1420" y="344" text-anchor="middle" font-size="20" fill="#3d2c1a" class="pword" font-family="ui-monospace, Menlo, monospace">Naomi</text>
+      </a>
+      <g id="mixBtn" class="hot" role="button" tabindex="0" aria-label="Mix">
+        <rect x="1360" y="382" width="120" height="40" fill="#c9b48e"/>
+        <text x="1420" y="408" text-anchor="middle" font-size="20" fill="#3d2c1a" class="pword" font-family="ui-monospace, Menlo, monospace">Mix</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- low stand under the painting. Clicking it shows the topsters chart (images/topsters.jpg). -->
+  <g id="cdStand" class="hot" role="button" tabindex="0" aria-label="Favourite albums">
+    <rect x="1340" y="808" width="10" height="10" fill="#3e2818"/>
+    <rect x="1490" y="808" width="10" height="10" fill="#3e2818"/>
+    <rect x="1330" y="700" width="180" height="108" fill="#5f3e27"/>
+    <rect x="1322" y="692" width="196" height="10" fill="#7d5536"/>
+    <rect x="1322" y="692" width="196" height="2" fill="#9a6e4d"/>
+    <rect x="1342" y="716" width="156" height="78" fill="#55371f"/>
+    <rect x="1418" y="750" width="4" height="10" fill="#3e2818"/>
+  </g>
+  <!-- CD player on the stand. Clicking it slides the tray out and opens the CD card. -->
+  <g id="cdPlayer" class="hot" role="button" tabindex="0" aria-label="CD player">
+    <rect x="1350" y="648" width="140" height="44" fill="#2b2a28"/>
+    <rect x="1350" y="648" width="140" height="2" fill="#4a4844"/>
+    <rect x="1350" y="690" width="140" height="2" fill="#1a1918"/>
+    <rect x="1360" y="662" width="72" height="5" fill="#141312"/>
+    <g id="cdTray">
+      <rect x="1360" y="667" width="72" height="12" fill="#3b3a37"/>
+      <rect x="1360" y="678" width="72" height="2" fill="#262523"/>
+      <rect x="1384" y="669" width="24" height="7" fill="#2a2927"/>
+    </g>
+    <rect x="1444" y="658" width="36" height="12" fill="#26402c"/>
+    <rect x="1446" y="660" width="12" height="2" fill="#7fbf8a"/>
+    <rect x="1444" y="676" width="6" height="6" fill="#8a847a"/>
+    <rect x="1454" y="676" width="6" height="6" fill="#8a847a"/>
+    <rect x="1464" y="676" width="6" height="6" fill="#8a847a"/>
+    <rect x="1474" y="676" width="6" height="6" fill="#b04a3a"/>
+  </g>
+
+  <!-- bookcase: drawn by room.js -->
+  <g id="bookcase"></g>
+
+  <!-- chest (in place of a coffee table). The YouTube book opens it and a screen rises out. -->
+  <g id="chest">
+    <rect x="474" y="900" width="18" height="8" fill="#4a3020"/>
+    <rect x="1108" y="900" width="18" height="8" fill="#4a3020"/>
+    <!-- inside of the chest (only seen when open) -->
+    <polygon id="chestInside" points="494,738 1106,738 1140,790 460,790" fill="#2a1c12"/>
+    <!-- lid, swung up on its back hinge: we see its underside, with the screen fixed to it -->
+    <g id="chestLidUp">
+      <rect x="494" y="418" width="612" height="320" fill="#5a3b25"/>
+      <rect x="494" y="418" width="612" height="4" fill="#7d5536"/>
+      <rect x="494" y="418" width="4" height="320" fill="#6b462c"/>
+      <rect x="1102" y="418" width="4" height="320" fill="#4a3020"/>
+      <rect x="512" y="436" width="576" height="290" fill="#4e3320"/>
+      <rect x="560" y="444" width="480" height="276" fill="#1d1b19"/>
+      <rect x="560" y="444" width="480" height="3" fill="#3a3632"/>
+      <rect x="574" y="458" width="452" height="248" fill="#0f1418"/>
+      <text x="588" y="482" font-size="11" fill="#8a9aa6" font-family="ui-monospace, Menlo, monospace" letter-spacing="2">YOUTUBE</text>
+      <g id="tvClose" class="tvbtn" role="button" tabindex="0" aria-label="Close the screen">
+        <rect x="994" y="466" width="24" height="22" fill="#0f1418"/>
+        <text x="1006" y="482" text-anchor="middle" font-size="14" fill="#8a9aa6" font-family="ui-monospace, Menlo, monospace">×</text>
+      </g>
+      <g id="tvMenu">
+        <g class="tvbtn" data-tv="Music videos" role="button" tabindex="0" aria-label="Music videos">
+          <rect x="626" y="552" width="160" height="58" fill="#0f1418" stroke="#e8dcc4" stroke-width="2"/>
+          <text x="706" y="586" text-anchor="middle" font-size="14" fill="#e8dcc4" font-family="ui-monospace, Menlo, monospace">Music videos</text>
+        </g>
+        <g class="tvbtn" data-tv="Others" role="button" tabindex="0" aria-label="Others">
+          <rect x="814" y="552" width="160" height="58" fill="#0f1418" stroke="#e8dcc4" stroke-width="2"/>
+          <text x="894" y="586" text-anchor="middle" font-size="14" fill="#e8dcc4" font-family="ui-monospace, Menlo, monospace">Others</text>
+        </g>
+      </g>
+      <g id="tvSoon" display="none">
+        <text id="tvSoonTitle" x="660" y="482" font-size="11" fill="#e8dcc4" font-family="ui-monospace, Menlo, monospace" letter-spacing="1"></text>
+        <g id="tvBack" class="tvbtn" role="button" tabindex="0" aria-label="Back">
+          <rect x="920" y="466" width="66" height="22" fill="#0f1418" stroke="#8a9aa6" stroke-width="1"/>
+          <text x="953" y="481" text-anchor="middle" font-size="11" fill="#8a9aa6" font-family="ui-monospace, Menlo, monospace">&lt; back</text>
+        </g>
+        <foreignObject x="588" y="496" width="428" height="200"><div xmlns="http://www.w3.org/1999/xhtml" id="tvList" class="tvlist medialist"></div></foreignObject>
+      </g>
+      <!-- hinges -->
+      <rect x="560" y="732" width="40" height="8" fill="#8a847a"/>
+      <rect x="1000" y="732" width="40" height="8" fill="#8a847a"/>
+    </g>
+    <!-- lid, closed -->
+    <g id="chestLid">
+      <polygon points="494,738 1106,738 1140,790 460,790" fill="#7d5536"/>
+      <rect x="494" y="738" width="612" height="3" fill="#946a4a"/>
+    </g>
+    <!-- front -->
+    <rect x="466" y="812" width="668" height="88" fill="#5f3e27"/>
+    <rect x="466" y="812" width="668" height="2" fill="#7a5235"/>
+    <rect x="460" y="790" width="680" height="22" fill="#6b462c"/>
+    <rect x="460" y="790" width="680" height="2" fill="#9a6e4d"/>
+    <rect x="460" y="809" width="680" height="3" fill="#4a3020"/>
+  </g>
+
+  <!-- empty coffee mug on the chest -> shows the mug from above (images/coffee.svg; also at /coffee) -->
+  <g id="coffeeCup" class="hot" tabindex="0" role="button" aria-label="Coffee mug" transform="translate(588 752)">
+    <rect x="22" y="8" width="6" height="3" fill="#2e4a66"/>
+    <rect x="25" y="8" width="3" height="11" fill="#2e4a66"/>
+    <rect x="22" y="16" width="6" height="3" fill="#2e4a66"/>
+    <rect x="0" y="3" width="22" height="21" fill="#3f6386"/>
+    <rect x="0" y="3" width="3" height="21" fill="#5b80a3"/>
+    <rect x="19" y="3" width="3" height="21" fill="#2e4a66"/>
+    <rect x="0" y="0" width="22" height="4" fill="#5b80a3"/>
+    <rect x="2" y="1" width="18" height="2" fill="#e3dccd"/>
+  </g>
+
+  <!-- magazine on the chest (cover up) -> opens the newspaper page (crosswords) -->
+  <g id="newspaper" class="hot" tabindex="0" role="button" aria-label="Newspaper"
+     transform="translate(890 764) scale(.62 .2) rotate(-22) translate(-104 -124)">
+    <!-- a magazine cover: masthead, then a picture of the Houses of Parliament with a speech bubble -->
+    <rect x="5" y="5" width="208" height="248" fill="#d9d2c2"/>
+    <rect width="208" height="248" fill="#f5f2ea"/>
+    <text x="9" y="31" font-size="25" font-weight="900" textLength="168" lengthAdjust="spacingAndGlyphs" fill="#111" font-family="Georgia, 'Times New Roman', serif" letter-spacing="-.5">PRIVATE EYE</text>
+    <text x="199" y="39" text-anchor="end" font-size="6" fill="#333" font-family="ui-monospace, Menlo, monospace">No. 1</text>
+    <text x="199" y="30" text-anchor="end" font-size="7" fill="#b22a22" font-weight="bold" font-family="ui-monospace, Menlo, monospace">£3</text>
+    <rect x="9" y="36" width="150" height="2" fill="#111"/>
+    <!-- picture -->
+    <rect x="8" y="44" width="192" height="196" fill="#a9c8da"/>
+    <rect x="8" y="44" width="192" height="40" fill="#97bbd0"/>
+    <rect x="8" y="84" width="192" height="30" fill="#a1c2d5"/>
+    <!-- Victoria Tower (left), main building, Elizabeth Tower (right) -->
+    <rect x="22" y="104" width="30" height="100" fill="#a98d5e"/>
+    <rect x="20" y="100" width="34" height="6" fill="#937849"/>
+    <rect x="22" y="94" width="3" height="8" fill="#937849"/><rect x="49" y="94" width="3" height="8" fill="#937849"/>
+    <g fill="#8a7046"><rect x="28" y="114" width="3" height="80"/><rect x="36" y="114" width="3" height="80"/><rect x="44" y="114" width="3" height="80"/></g>
+    <rect x="8" y="164" width="192" height="40" fill="#b9a06f"/>
+    <rect x="8" y="160" width="192" height="5" fill="#9f8555"/>
+    <polygon points="92,160 100,132 108,160" fill="#9f8555"/>
+    <g fill="#8a7046"><rect x="14" y="184" width="2" height="18"/><rect x="20" y="184" width="2" height="18"/><rect x="26" y="184" width="2" height="18"/><rect x="32" y="184" width="2" height="18"/><rect x="38" y="184" width="2" height="18"/><rect x="44" y="184" width="2" height="18"/><rect x="50" y="184" width="2" height="18"/><rect x="56" y="184" width="2" height="18"/><rect x="62" y="184" width="2" height="18"/><rect x="68" y="184" width="2" height="18"/><rect x="74" y="184" width="2" height="18"/><rect x="80" y="184" width="2" height="18"/><rect x="86" y="184" width="2" height="18"/><rect x="92" y="184" width="2" height="18"/><rect x="98" y="184" width="2" height="18"/><rect x="104" y="184" width="2" height="18"/><rect x="110" y="184" width="2" height="18"/><rect x="116" y="184" width="2" height="18"/><rect x="122" y="184" width="2" height="18"/><rect x="128" y="184" width="2" height="18"/><rect x="134" y="184" width="2" height="18"/><rect x="140" y="184" width="2" height="18"/><rect x="146" y="184" width="2" height="18"/><rect x="152" y="184" width="2" height="18"/><rect x="158" y="184" width="2" height="18"/><rect x="164" y="184" width="2" height="18"/><rect x="170" y="184" width="2" height="18"/><rect x="176" y="184" width="2" height="18"/><rect x="182" y="184" width="2" height="18"/><rect x="188" y="184" width="2" height="18"/><rect x="194" y="184" width="2" height="18"/><rect x="60" y="170" width="3" height="8"/><rect x="70" y="170" width="3" height="8"/><rect x="80" y="170" width="3" height="8"/><rect x="90" y="170" width="3" height="8"/><rect x="100" y="170" width="3" height="8"/><rect x="110" y="170" width="3" height="8"/><rect x="120" y="170" width="3" height="8"/><rect x="130" y="170" width="3" height="8"/><rect x="140" y="170" width="3" height="8"/></g>
+    <rect x="156" y="88" width="22" height="116" fill="#b29763"/>
+    <rect x="154" y="84" width="26" height="6" fill="#9a7f4f"/>
+    <rect x="159" y="92" width="16" height="16" fill="#efe6c8"/>
+    <rect x="166" y="94" width="2" height="7" fill="#222"/><rect x="166" y="99" width="6" height="2" fill="#222"/>
+    <polygon points="156,84 167,58 178,84" fill="#6f5a3a"/>
+    <rect x="166" y="50" width="2" height="9" fill="#6f5a3a"/>
+    <g fill="#937849"><rect x="161" y="114" width="3" height="84"/><rect x="170" y="114" width="3" height="84"/></g>
+    <!-- river -->
+    <rect x="8" y="204" width="192" height="36" fill="#56717f"/>
+    <g fill="#7c97a4"><rect x="20" y="212" width="30" height="2"/><rect x="80" y="220" width="40" height="2"/><rect x="140" y="214" width="34" height="2"/><rect x="40" y="230" width="44" height="2"/></g>
+    <!-- speech bubble from the clock tower -->
+    <rect x="70" y="56" width="74" height="38" fill="#fff" stroke="#111" stroke-width="1.5"/>
+    <polygon points="132,93 152,104 140,93" fill="#fff" stroke="#111" stroke-width="1.5"/>
+    <rect x="133" y="91" width="9" height="3" fill="#fff"/>
+    <g fill="#555"><rect x="78" y="64" width="58" height="3"/><rect x="78" y="71" width="52" height="3"/><rect x="78" y="78" width="56" height="3"/><rect x="78" y="85" width="30" height="3"/></g>
+  </g>
+
+  </g>
+
+  <!-- floor lamp (left); switched by the Heart of Darkness book -->
+  <g id="lamp" transform="translate(-72 0)">
+    <rect x="216" y="826" width="72" height="8" fill="#3a2f24"/>
+    <rect x="216" y="826" width="72" height="2" fill="#5a4a38"/>
+    <rect x="234" y="818" width="36" height="8" fill="#a8873f"/>
+    <rect x="234" y="818" width="36" height="2" fill="#d1b064"/>
+    <rect x="249" y="345" width="6" height="473" fill="#a8873f"/>
+    <rect x="249" y="345" width="2" height="473" fill="#d1b064"/>
+    <rect x="246" y="570" width="12" height="8" fill="#a8873f"/>
+    <g id="lampShade"></g>
+  </g>
+
+  <!-- lighting -->
+  <rect id="dim" x="-1200" y="-800" width="4000" height="2800" fill="#14111c" opacity="0"/>
+
+</svg>
+
+
+<!-- book reader -->
+<div id="reader" class="overlay" aria-hidden="true">
+  <button class="btn close" data-close>&times;</button>
+  <div id="bookWrap">
+    <div class="cover"></div>
+    <div class="spread" id="spread">
+      <div class="page left" id="pageL"></div>
+      <div class="page right" id="pageR"></div>
+      <div class="page left measure" id="measure"><div class="runhead"></div><div class="content"></div><div class="folio"></div></div>
+    </div>
+  </div>
+  <button class="btn prev" id="prevBtn">&lt;</button>
+  <button class="btn next" id="nextBtn">&gt;</button>
+</div>
+
+<!-- the newspaper (from the chest): crosswords. Built by crosswords.js; the list of George's crosswords is in books.js. -->
+<div id="newsCard" class="overlay" aria-hidden="true">
+  <div class="card news">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <nav class="xwtabs"><button class="sq" data-xw="george">George's crosswords</button><button class="sq" data-xw="upload">Upload and solve</button><button class="sq" data-xw="make">Make</button></nav>
+    <div id="xwBody"></div>
+  </div>
+</div>
+
+<!-- the coffee mug, from above -->
+<div id="coffee" class="overlay" aria-hidden="true">
+  <button class="btn close" data-close aria-label="Close">&times;</button>
+  <img class="topsters" src="images/coffee.svg" alt="An empty coffee mug. No coffee here! Keep on looking">
+</div>
+
+<!-- the stand's picture: the topsters chart -->
+<div id="topsters" class="overlay" aria-hidden="true">
+  <button class="btn close" data-close aria-label="Close">&times;</button>
+  <img class="topsters" src="images/topsters.jpg" alt="Favourite albums">
+</div>
+
+<!-- the CD player's card: an empty disc tray, then the music list (in books.js, SITE.cd) -->
+<div id="cdCard" class="overlay" aria-hidden="true">
+  <div class="card cd">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <svg class="cdslot" viewBox="0 0 640 230" shape-rendering="crispEdges" aria-label="An empty CD tray">
+      <rect x="20" y="20" width="600" height="110" fill="#2b2a28"/>
+      <rect x="20" y="20" width="600" height="4" fill="#4a4844"/>
+      <rect x="60" y="62" width="330" height="14" fill="#141312"/>
+      <rect x="440" y="50" width="140" height="40" fill="#26402c"/>
+      <rect x="450" y="60" width="50" height="6" fill="#7fbf8a"/>
+      <rect x="440" y="104" width="22" height="12" fill="#8a847a"/><rect x="472" y="104" width="22" height="12" fill="#8a847a"/>
+      <rect x="504" y="104" width="22" height="12" fill="#8a847a"/><rect x="536" y="104" width="22" height="12" fill="#b04a3a"/>
+      <rect x="60" y="76" width="330" height="140" fill="#3b3a37"/>
+      <rect x="60" y="212" width="330" height="4" fill="#262523"/>
+      <circle cx="225" cy="146" r="62" fill="#2a2927" shape-rendering="auto"/>
+      <circle cx="225" cy="146" r="56" fill="#24231f" shape-rendering="auto"/>
+      <circle cx="225" cy="146" r="10" fill="#3b3a37" shape-rendering="auto"/>
+      <circle cx="225" cy="146" r="4" fill="#1a1918" shape-rendering="auto"/>
+    </svg>
+    <div id="cdList" class="medialist"></div>
+  </div>
+</div>
+
+<!-- the Mix gallery, behind the right of the bookcase. Pictures and their order are in gallery.js. -->
+<div id="gallery" class="overlay" aria-hidden="true">
+  <div class="gwall"><div id="gtrack" class="gtrack"></div></div>
+  <div class="gfloor"></div>
+  <button class="btn gprev" id="gPrev" aria-label="Move left">&lt;</button>
+  <button class="btn gnext" id="gNext" aria-label="Move right">&gt;</button>
+  <button class="btn gclose" data-close aria-label="Leave the gallery">&times;</button>
+  <div id="gZoom" class="gzoom" hidden><img alt=""></div>
+</div>
+
+<script src="books.js"></script>
+<script src="gallery.js"></script>
+<script src="room.js"></script>
+<script src="reader.js"></script>
+<script src="crosswords.js"></script>
+</body>
+</html>
