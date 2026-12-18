@@ -94,7 +94,7 @@ const SITE = {
 `,
 
   // The CD player under the painting. Same markup as the books; links open in a new tab.
-  // Nothing is embedded yet: when the site is live, a SoundCloud/Mixcloud player can replace the links.
+  // SoundCloud links play in a player at the top of the card; other links open in a new tab.
   cd: String.raw`
 ### Classical
 
@@ -153,7 +153,7 @@ const SITE = {
 - [SOPHIE: Ray-Ban x Boiler Room](https://soundcloud.com/platform/sophie)
 `,
 
-  // The screen in the chest (opened by the YouTube book): one list per button. Not embedded yet.
+  // The screen in the chest (opened by the YouTube book): one list per button. YouTube links play on the screen.
   youtube: {
     "Music videos": String.raw`
 - [Billie Kark: En Lefko mini concert](https://www.youtube.com/watch?v=EQrOm3zctG8)

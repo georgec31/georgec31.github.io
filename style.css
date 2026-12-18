@@ -211,6 +211,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f0e9; fon
 .tvlist a { color: #e8dcc4; text-decoration: underline; text-decoration-color: #5a6a76; }
 .tvlist a:hover { color: #fff; }
 .tvlist em { color: #c9a86a; }
+/* the players: YouTube over the chest's screen, SoundCloud at the top of the CD card */
+.tvplayer { position: fixed; z-index: 5; background: #000; }
+.tvplayer[hidden], .cdnow[hidden] { display: none; }
+.tvplayer iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cdnow { position: sticky; top: 0; z-index: 1; margin: 0 0 18px; padding: 8px 0; background: #f6f3ec; }
+.cdnow iframe { display: block; width: 100%; height: 166px; border: 0; }
 
 /* the painting turning round */
 #paintingFlip { transform-origin: 1420px 370px; transition: transform .25s ease-in; }

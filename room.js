@@ -281,7 +281,7 @@ function buildLampShade() {
 /* ---------------- overlays (book, crosswords, CD card, gallery) ---------------- */
 let openOverlay = null;
 const ON_CLOSE = {                                         // tidying up after particular overlays
-  cdCard: () => $("room").classList.remove("cd-open"),     // shut the CD tray
+  cdCard: () => { $("room").classList.remove("cd-open"); cdStop(); },   // shut the CD tray, stop the music
   gallery: () => { openDoor(false); if (paintingTurned()) turnPainting(false); },   // back to the room as it was
 };
 function showOverlay(el) { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); openOverlay = el; }
@@ -311,9 +311,11 @@ function toggleChest(open) {
   const room = $("room");
   open = open === undefined ? !room.classList.contains("chest-open") : open;
   room.classList.toggle("chest-open", open);
+  tvStop();
   if (open) tvShow(null);
 }
 function tvShow(section) {
+  tvStop();
   $("tvMenu").setAttribute("display", section ? "none" : "inline");
   $("tvSoon").setAttribute("display", section ? "inline" : "none");
   if (!section) return;
@@ -323,8 +325,68 @@ function tvShow(section) {
   $("tvList").scrollTop = 0;
 }
 document.querySelectorAll("[data-tv]").forEach(btn => onActivate(btn, () => tvShow(btn.dataset.tv)));
-hot("tvBack", () => tvShow(null));
+hot("tvBack", () => tvPlayer.hidden ? tvShow(null) : tvStop());   // from a video back to its list, or to the menu
 hot("tvClose", () => toggleChest(false));
+
+/* ---------------- players: YouTube on the chest's screen, SoundCloud on the CD card ---------------- */
+function parseURL(url) { try { return new URL(url); } catch { return null; } }
+function youtubeEmbed(url) {
+  const u = parseURL(url);
+  if (!u) return null;
+  const id = u.hostname === "youtu.be" ? u.pathname.slice(1)
+    : /(^|\.)youtube\.com$/.test(u.hostname) && u.pathname === "/watch" ? u.searchParams.get("v") : null;
+  if (!id) return null;
+  const start = parseInt(u.searchParams.get("t") || "", 10);
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0${start ? "&start=" + start : ""}`;
+}
+function soundcloudEmbed(url) {
+  const u = parseURL(url);
+  if (!u || !/(^|\.)soundcloud\.com$/.test(u.hostname)) return null;
+  return "https://w.soundcloud.com/player/?url=" + encodeURIComponent(u.origin + u.pathname) +
+    "&auto_play=true&visual=false&show_comments=false&color=%23b04a3a";
+}
+function playerFrame(src, title) {
+  const f = document.createElement("iframe");
+  f.src = src;
+  f.title = title;
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";   // YouTube refuses to play without it
+  return f;
+}
+// links in a list that the player can take; the rest still open in a new tab
+function playLinks(list, toEmbed, play) {
+  list.addEventListener("click", e => {
+    const a = e.target.closest("a"), src = a && toEmbed(a.href);
+    if (!src) return;
+    e.preventDefault();
+    play(src, a.textContent);
+  });
+}
+
+const tvPlayer = $("tvPlayer");
+function placeTvPlayer() {   // the player is an ordinary page element, laid exactly over the screen's list area
+  const r = $("tvListBox").getBoundingClientRect();
+  Object.assign(tvPlayer.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+}
+function tvStop() {
+  tvPlayer.hidden = true;
+  tvPlayer.replaceChildren();
+  $("tvList").style.visibility = "";
+}
+playLinks($("tvList"), youtubeEmbed, (src, title) => {
+  tvPlayer.replaceChildren(playerFrame(src, title));
+  placeTvPlayer();
+  tvPlayer.hidden = false;
+  $("tvList").style.visibility = "hidden";
+});
+window.addEventListener("resize", () => { if (!tvPlayer.hidden) placeTvPlayer(); });
+
+function cdStop() { $("cdNow").hidden = true; $("cdNow").replaceChildren(); }
+playLinks($("cdList"), soundcloudEmbed, (src, title) => {
+  $("cdNow").replaceChildren(playerFrame(src, title));
+  $("cdNow").hidden = false;
+});
 
 /* ---------------- the CD player: the tray slides out, then the card with the music list opens ---------------- */
 let cdTimer = 0;

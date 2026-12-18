@@ -128,7 +128,7 @@
           <rect x="920" y="466" width="66" height="22" fill="#0f1418" stroke="#8a9aa6" stroke-width="1"/>
           <text x="953" y="481" text-anchor="middle" font-size="11" fill="#8a9aa6" font-family="ui-monospace, Menlo, monospace">&lt; back</text>
         </g>
-        <foreignObject x="588" y="496" width="428" height="200"><div xmlns="http://www.w3.org/1999/xhtml" id="tvList" class="tvlist medialist"></div></foreignObject>
+        <foreignObject id="tvListBox" x="588" y="496" width="428" height="200"><div xmlns="http://www.w3.org/1999/xhtml" id="tvList" class="tvlist medialist"></div></foreignObject>
       </g>
       <!-- hinges -->
       <rect x="560" y="732" width="40" height="8" fill="#8a847a"/>
@@ -256,6 +256,9 @@
 </div>
 
 <!-- the CD player's card: an empty disc tray, then the music list (in books.js, SITE.cd) -->
+<!-- the YouTube player, laid over the chest's screen while a video plays (see room.js) -->
+<div id="tvPlayer" class="tvplayer" hidden></div>
+
 <div id="cdCard" class="overlay" aria-hidden="true">
   <div class="card cd">
     <button class="x" data-close aria-label="Close">&times;</button>
@@ -274,6 +277,7 @@
       <circle cx="225" cy="146" r="10" fill="#3b3a37" shape-rendering="auto"/>
       <circle cx="225" cy="146" r="4" fill="#1a1918" shape-rendering="auto"/>
     </svg>
+    <div id="cdNow" class="cdnow" hidden></div>
     <div id="cdList" class="medialist"></div>
   </div>
 </div>
